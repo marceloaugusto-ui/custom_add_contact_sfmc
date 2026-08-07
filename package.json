@@ -1,0 +1,22 @@
+{
+  "name": "sfmc-de-writer",
+  "version": "1.0.0",
+  "description": "Journey Builder Custom Activity - grava os dados de entrada da jornada em uma Data Extension (Add ou Add & Update)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "fast-xml-parser": "^4.5.0",
+    "jwt-simple": "^0.5.6",
+    "morgan": "^1.10.0",
+    "serverless-http": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

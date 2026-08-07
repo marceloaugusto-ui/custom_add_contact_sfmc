@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gravar em Data Extension</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Passo 1 -->
+    <section class="step" id="step1">
+      <header class="step-header">
+        <h1>Escolha a Data Extension de destino</h1>
+        <p>Os dados de entrada da jornada serão gravados nesta DE a cada contato que passar pela atividade.</p>
+      </header>
+
+      <div class="field">
+        <label for="de-search">Buscar Data Extension</label>
+        <input type="search" id="de-search" placeholder="Digite parte do nome ou da external key" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="de-select">Data Extension</label>
+        <select id="de-select" size="8"></select>
+        <p class="hint" id="de-status">Carregando Data Extensions…</p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Como gravar</legend>
+        <label class="radio">
+          <input type="radio" name="writeMode" value="add" checked />
+          <span>
+            <strong>Add</strong>
+            <em>Insere uma linha nova. Se a chave primária já existir, a gravação falha.</em>
+          </span>
+        </label>
+        <label class="radio" id="mode-upsert-wrapper">
+          <input type="radio" name="writeMode" value="addupdate" />
+          <span>
+            <strong>Add and Update</strong>
+            <em>Insere se não existir, atualiza se a chave primária já existir (upsert).</em>
+          </span>
+        </label>
+        <p class="hint warn" id="upsert-warning" hidden>Esta Data Extension não tem chave primária, então só é possível usar Add.</p>
+      </fieldset>
+    </section>
+
+    <!-- Passo 2 -->
+    <section class="step" id="step2" hidden>
+      <header class="step-header">
+        <h1>Mapeie os campos</h1>
+        <p id="mapping-subtitle">Escolha qual dado da jornada alimenta cada campo da Data Extension.</p>
+      </header>
+
+      <div class="toolbar">
+        <button type="button" class="btn-secondary" id="btn-automap">Mapear por nome</button>
+        <button type="button" class="btn-secondary" id="btn-clear">Limpar mapeamento</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="mapping-table">
+          <thead>
+            <tr>
+              <th style="width:26%">Campo da DE</th>
+              <th style="width:14%">Tipo</th>
+              <th style="width:60%">Origem</th>
+            </tr>
+          </thead>
+          <tbody id="mapping-body"></tbody>
+        </table>
+      </div>
+
+      <p class="hint error" id="mapping-error" hidden></p>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/postmonger/postmonger.js"></script>
+  <script src="js/customActivity.js"></script>
+</body>
+</html>
